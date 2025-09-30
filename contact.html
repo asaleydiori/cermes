@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - CERMES</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* === Styles généraux === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; }
+
+    /* === Top nav === */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 40px;
+      background-color: white;
+    }
+
+    .top-nav .left,
+    .top-nav .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-nav a {
+      color: #3b5998;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    /* === Navbar === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 10px 20px;
+    }
+
+    .navbar .logo img {
+      height: 50px;
+    }
+
+    .navbar .menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar .menu a {
+      text-decoration: none;
+      color: #222;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar .menu a:hover {
+      color: #e67e22;
+    }
+
+    /* === Hero === */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 50vh;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)),
+        url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1770&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 80%;
+      color: white;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .breadcrumb {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      padding: 10px 20px;
+      border-radius: 25px;
+      z-index: 2;
+    }
+
+    .breadcrumb a {
+      color: #2c3e50;
+    }
+    .breadcrumb span {
+      color: #3498db;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    /* === Contact Form === */
+    .contact-container {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .contact-title {
+      font-size: 2.2rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .contact-subtitle {
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    .contact-form {
+      background: #fff;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #3498db;
+    }
+
+    .submit-btn {
+      background: #3498db;
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: #2980b9;
+      transform: scale(1.05);
+    }
+
+    /* === Footer === */
+    .footer {
+      background: linear-gradient(to bottom, #2c6db3, #144a75);
+      color: white;
+      padding: 40px 60px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer .col {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .footer h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer a {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      padding-top: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top nav -->
+  <div class="top-nav">
+    <div class="left">
+      <a href="tel:+22720452015"><i class="fas fa-phone"></i></a>
+      <a href="mailto:contact@cermes.org"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="right">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo-cermes.png" alt="Logo CERMES">
+    </div>
+    <div class="menu">
+      <a href="#">Le Centre</a>
+      <a href="#">Recherche</a>
+      <a href="#">Santé publique</a>
+      <a href="#">Formation</a>
+      <a href="#">Expertise</a>
+      <a href="#">Plateformes Tech</a>
+      <a href="#">Publications</a>
+      <a href="#">Evènements</a>
+      <a href="#">Opportunités</a>
+      <a href="#">LAM</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Contact</h1>
+        <p>Nous sommes à votre écoute pour toute question ou demande</p>
+      </div>
+    </div>
+    <div class="breadcrumb">
+      <a href="#"><i class="fas fa-home"></i> Accueil</a> >
+      <span>Contact</span>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact-container">
+    <div class="contact-header">
+      <h2 class="contact-title">Contactez-nous</h2>
+      <p class="contact-subtitle">Vous avez une question ou un projet ? Remplissez le formulaire ci-dessous.</p>
+    </div>
+
+    <form class="contact-form">
+      <div class="form-group">
+        <label for="fullname">Nom complet</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Entrez votre nom complet" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Numéro de téléphone</label>
+        <input type="tel" id="phone" name="phone" placeholder="Entrez votre numéro de téléphone" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" name="email" placeholder="Entrez votre email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Objet</label>
+        <input type="text" id="subject" name="subject" placeholder="Entrez l'objet de votre message" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="Écrivez votre message ici..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Envoyer</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="col logo">
+        <img src="logo-cermes.png" alt="Logo CERMES">
+        <p>Le CERMES est une institution scientifique de référence basée au Niger.</p>
+      </div>
+      <div class="col">
+        <h3>Nos Missions</h3>
+        <ul>
+          <li>Recherche</li>
+          <li>Santé Publique</li>
+          <li>Formation</li>
+          <li>Expertise</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Contact</h3>
+        <p>Quartier Yantala, 2eme rue</p>
+        <p><a href="mailto:contact@cermes.org">contact@cermes.org</a></p>
+        <p>+227 20 45 20 15</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      CERMES 2025, conçu par MIKIA
+    </div>
+  </footer>
+
+</body>
+</html>

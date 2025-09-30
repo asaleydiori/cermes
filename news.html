@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualités - CERMES</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Réutilisation styles de la page précédente */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 40px;
+      background-color: white;
+    }
+
+    .top-nav .left,
+    .top-nav .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-nav a {
+      color: #3b5998;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 10px 20px;
+    }
+
+    .navbar .logo img {
+      height: 50px;
+    }
+
+    .navbar .menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar .menu a {
+      text-decoration: none;
+      color: #222;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar .menu a:hover {
+      color: #e67e22;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 50vh;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0,0,0,0.3)), 
+        url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1770&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 80%;
+      color: white;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .breadcrumb {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      padding: 10px 20px;
+      border-radius: 25px;
+      z-index: 2;
+    }
+
+    .breadcrumb a {
+      color: #2c3e50;
+      text-decoration: none;
+    }
+    .breadcrumb span {
+      color: #3498db;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    /* === Section News === */
+    .news-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .news-title-section {
+      font-size: 2rem;
+      color: #2c3e50;
+      position: relative;
+    }
+
+    .news-title-section:after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #3498db;
+      margin-top: 8px;
+      border-radius: 3px;
+    }
+
+    .news-scroll-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .scroll-btn {
+      background: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.3s;
+    }
+
+    .scroll-btn:hover {
+      background: #2980b9;
+    }
+
+    .news-scroll-container {
+      overflow-x: auto;
+      scroll-behavior: smooth;
+    }
+
+    .news-grid {
+      display: flex;
+      gap: 20px;
+    }
+
+    .news-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      flex: 0 0 350px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-image {
+      position: relative;
+    }
+
+    .news-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .news-date {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: #3498db;
+      color: #fff;
+      padding: 5px 12px;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+
+    .news-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-category {
+      font-size: 13px;
+      color: #e67e22;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .news-excerpt {
+      font-size: 15px;
+      color: #555;
+      flex: 1;
+    }
+
+    .read-more {
+      margin-top: 15px;
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer repris */
+    .footer {
+      background: linear-gradient(to bottom, #2c6db3, #144a75);
+      color: white;
+      padding: 40px 60px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer .col {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .footer h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      padding-top: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top nav -->
+  <div class="top-nav">
+    <div class="left">
+      <a href="tel:+22720452015"><i class="fas fa-phone"></i></a>
+      <a href="mailto:contact@cermes.org"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="right">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo-cermes.png" alt="Logo CERMES">
+    </div>
+    <div class="menu">
+      <a href="#">Le Centre</a>
+      <a href="#">Recherche</a>
+      <a href="#">Santé publique</a>
+      <a href="#">Formation</a>
+      <a href="#">Expertise</a>
+      <a href="#">Plateformes Tech</a>
+      <a href="#">Publications</a>
+      <a href="#">Evènements</a>
+      <a href="#">Opportunités</a>
+      <a href="#">LAM</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Actualités</h1>
+        <p>Découvrez les derniers événements, formations et publications du CERMES</p>
+      </div>
+    </div>
+    <div class="breadcrumb">
+      <a href="#"><i class="fas fa-home"></i> Accueil</a> > 
+      <span>Actualités</span>
+    </div>
+  </section>
+
+  <!-- Section News -->
+  <div class="news-container">
+    <div class="news-header">
+      <h2 class="news-title-section">Dernières Actualités</h2>
+      <div class="news-scroll-controls">
+        <button class="scroll-btn" id="scrollLeft"><i class="fas fa-chevron-left"></i></button>
+        <button class="scroll-btn" id="scrollRight"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+
+    <div class="news-scroll-container" id="newsScroll">
+      <div class="news-grid">
+        <!-- Exemple carte 1 -->
+        <div class="news-card">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Formation nutrition">
+            <div class="news-date">26 Avril 2024</div>
+          </div>
+          <div class="news-content">
+            <span class="news-category">NUTRITION</span>
+            <h2 class="news-title">Formation Nutrition et Développement</h2>
+            <p class="news-excerpt">Session de formation sur Nutrition et Santé, centrée sur les liens entre alimentation et maladies chroniques.</p>
+            <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <!-- Exemple carte 2 -->
+        <div class="news-card">
+          <div class="news-image">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80" alt="Événement scientifique">
+            <div class="news-date">Mai 2024</div>
+          </div>
+          <div class="news-content">
+            <span class="news-category">SCIENCE</span>
+            <h2 class="news-title">Colloque International sur la Santé</h2>
+            <p class="news-excerpt">Un événement qui a réuni chercheurs, médecins et étudiants pour discuter des défis de santé publique en Afrique.</p>
+            <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="col logo">
+        <img src="logo-cermes.png" alt="Logo CERMES">
+        <p>Le CERMES est une institution scientifique de référence basée au Niger.</p>
+      </div>
+      <div class="col">
+        <h3>Nos Missions</h3>
+        <ul>
+          <li>Recherche</li>
+          <li>Santé Publique</li>
+          <li>Formation</li>
+          <li>Expertise</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Contact</h3>
+        <p>Quartier Yantala, 2eme rue</p>
+        <p><a href="mailto:contact@cermes.org">contact@cermes.org</a></p>
+        <p>+227 20 45 20 15</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      CERMES 2025, conçu par MIKIA
+    </div>
+  </footer>
+
+  <script>
+    const scrollContainer = document.getElementById("newsScroll");
+    document.getElementById("scrollLeft").addEventListener("click", () => {
+      scrollContainer.scrollBy({ left: -350, behavior: "smooth" });
+    });
+    document.getElementById("scrollRight").addEventListener("click", () => {
+      scrollContainer.scrollBy({ left: 350, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À Propos - CERMES</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Reset et styles de base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 40px;
+      background-color: white;
+    }
+    
+    .top-nav .left,
+    .top-nav .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .top-nav a {
+      color: #3b5998;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+    
+    .top-nav a:hover {
+      color: #1d3a6b;
+    }
+    
+    /* Navbar principale */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 10px 20px;
+    }
+    
+    .navbar .logo img {
+      height: 50px;
+    }
+    
+    .navbar .menu {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .navbar .menu a {
+      text-decoration: none;
+      color: #222;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .navbar .menu a:hover {
+      color: #e67e22;
+    }
+    
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+    
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 80%;
+      color: white;
+      z-index: 2;
+    }
+    
+    .hero-text {
+      margin-bottom: 40px;
+    }
+    
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hero-text p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    
+    .breadcrumb {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 12px 25px;
+      border-radius: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+    
+    .breadcrumb a {
+      color: #2c3e50;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .breadcrumb a:hover {
+      color: #3498db;
+    }
+    
+    .breadcrumb i {
+      margin: 0 12px;
+      color: #7f8c8d;
+    }
+    
+    .breadcrumb span {
+      color: #3498db;
+      font-weight: 600;
+    }
+    
+    /* Section À Propos */
+    .about-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .about-container h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #2c3e50;
+      position: relative;
+      padding-bottom: 15px;
+      font-size: 2.2rem;
+    }
+    
+    .about-container h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #3498db;
+      border-radius: 2px;
+    }
+    
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .about-text {
+      flex: 1;
+      padding: 40px;
+      min-width: 300px;
+    }
+    
+    .about-text p {
+      margin-bottom: 25px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .about-image {
+      flex: 1;
+      min-width: 300px;
+      background-color: #eef5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .about-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Section Partenaires */
+    .partners-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 60px 0;
+      margin: 60px 0 0;
+    }
+    
+    .partners-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .partners-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #2c3e50;
+      font-size: 2rem;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .partners-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #3498db;
+      border-radius: 2px;
+    }
+    
+    .partners-slider {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 0;
+    }
+    
+    .partners-track {
+      display: flex;
+      animation: scroll 25s linear infinite;
+      width: calc(200px * 14);
+    }
+    
+    .partner-logo {
+      height: 100px;
+      width: 200px;
+      margin: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .partner-logo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .partner-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(calc(-200px * 7));
+      }
+    }
+    
+    .partners-slider:before,
+    .partners-slider:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 100px;
+      height: 100%;
+      z-index: 2;
+    }
+    
+    .partners-slider:before {
+      left: 0;
+      background: linear-gradient(to right, #f8f9fa 0%, transparent 100%);
+    }
+    
+    .partners-slider:after {
+      right: 0;
+      background: linear-gradient(to left, #f8f9fa 0%, transparent 100%);
+    }
+    
+    /* Footer */
+    .footer {
+      background: linear-gradient(to bottom, #2c6db3, #144a75);
+      color: white;
+      padding: 40px 60px 20px;
+      font-family: Arial, sans-serif;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    
+    .footer .col {
+      flex: 1;
+      min-width: 220px;
+    }
+    
+    .footer .logo img {
+      height: 60px;
+      margin-bottom: 15px;
+    }
+    
+    .footer h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    
+    .footer p, .footer li {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer ul li {
+      margin-bottom: 8px;
+    }
+    
+    .footer ul li::before {
+      content: "• ";
+      color: white;
+    }
+    
+    .footer a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+    
+    .footer a:hover {
+      opacity: 0.7;
+    }
+    
+    .footer .social {
+      margin-top: 15px;
+    }
+    
+    .footer .social a {
+      margin-right: 15px;
+      font-size: 18px;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      padding-top: 15px;
+      font-size: 13px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-text p {
+        font-size: 1.2rem;
+      }
+      
+      .navbar .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .partner-logo {
+        height: 80px;
+        width: 160px;
+      }
+      
+      .partners-track {
+        width: calc(160px * 14);
+      }
+      
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-160px * 7));
+        }
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 8px 20px;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        padding: 15px;
+      }
+      
+      .navbar .menu {
+        margin-top: 15px;
+        gap: 15px;
+      }
+      
+      .hero {
+        height: 60vh;
+      }
+      
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-text p {
+        font-size: 1.1rem;
+      }
+      
+      .breadcrumb {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      
+      .about {
+        flex-direction: column;
+      }
+      
+      .about-text, .about-image {
+        width: 100%;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .partner-logo {
+        height: 70px;
+        width: 140px;
+        margin: 0 15px;
+      }
+      
+      .partners-track {
+        width: calc(140px * 14);
+      }
+      
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-140px * 7));
+        }
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero-text p {
+        font-size: 1rem;
+      }
+      
+      .breadcrumb {
+        flex-direction: column;
+        gap: 5px;
+        border-radius: 15px;
+        padding: 10px 15px;
+      }
+      
+      .breadcrumb i {
+        display: none;
+      }
+      
+      .about-text, .about-image {
+        padding: 20px;
+      }
+      
+      .about-container h1 {
+        font-size: 1.8rem;
+      }
+      
+      .partners-title {
+        font-size: 1.6rem;
+      }
+      
+      .partner-logo {
+        height: 60px;
+        width: 120px;
+        margin: 0 10px;
+      }
+      
+      .partners-track {
+        width: calc(120px * 14);
+      }
+      
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-120px * 7));
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <!-- Left icons -->
+    <div class="left">
+      <a href="tel:+123456789"><i class="fas fa-phone"></i></a>
+      <a href="mailto:info@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- Right icons -->
+    <div class="right">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <!-- Navbar principale -->
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="logo-cermes.png" alt="Logo CERMES">
+    </div>
+
+    <!-- Menu -->
+    <div class="menu">
+      <a href="#">Le Centre</a>
+      <a href="#">Recherche</a>
+      <a href="#">Santé publique</a>
+      <a href="#">Formation</a>
+      <a href="#">Expertise</a>
+      <a href="#">Plateformes Tech</a>
+      <a href="#">Publications</a>
+      <a href="#">Evènements</a>
+      <a href="#">Opportunités</a>
+      <a href="#">LAM</a>
+    </div>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>À Propos de Notre Centre de Recherche</h1>
+        <p>Découvrez notre mission, notre vision et notre engagement pour l'avancement de la recherche médicale et sanitaire</p>
+      </div>
+    </div>
+    
+    <div class="breadcrumb">
+      <a href="#"><i class="fas fa-home"></i> Accueil</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>À Propos</span>
+    </div>
+  </section>
+
+  <!-- Section À Propos -->
+  <div class="about-container">
+    <h1>A propos</h1>
+    <div class="about">
+      <div class="about-text">
+        <p>
+          Le Centre de Recherche Médicale et Sanitaire (CERMES) est une institution scientifique de référence basée au Niger, dédiée à la recherche appliquée en santé publique. Son objectif principal est de contribuer à l'amélioration de la santé des populations à travers des activités de recherche, de formation et d'appui aux politiques sanitaires nationales et régionales.
+        </p>
+        <button class="btn">Savoir plus</button>
+      </div>
+      <div class="about-image">
+        <img src="Section-1.png" alt="Section CERMES"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Partenaires -->
+  <section class="partners-section">
+    <div class="partners-container">
+      <h2 class="partners-title">Nos Partenaires</h2>
+      <div class="partners-slider">
+        <div class="partners-track">
+          <!-- Logos des partenaires (14 au total pour une animation fluide) -->
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/3498db/ffffff?text=Partenaire+1" alt="Partenaire 1">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/e74c3c/ffffff?text=Partenaire+2" alt="Partenaire 2">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/2ecc71/ffffff?text=Partenaire+3" alt="Partenaire 3">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/f39c12/ffffff?text=Partenaire+4" alt="Partenaire 4">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/9b59b6/ffffff?text=Partenaire+5" alt="Partenaire 5">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/34495e/ffffff?text=Partenaire+6" alt="Partenaire 6">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/16a085/ffffff?text=Partenaire+7" alt="Partenaire 7">
+          </div>
+          <!-- Doublons pour l'animation infinie -->
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/3498db/ffffff?text=Partenaire+1" alt="Partenaire 1">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/e74c3c/ffffff?text=Partenaire+2" alt="Partenaire 2">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/2ecc71/ffffff?text=Partenaire+3" alt="Partenaire 3">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/f39c12/ffffff?text=Partenaire+4" alt="Partenaire 4">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/9b59b6/ffffff?text=Partenaire+5" alt="Partenaire 5">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/34495e/ffffff?text=Partenaire+6" alt="Partenaire 6">
+          </div>
+          <div class="partner-logo">
+            <img src="https://via.placeholder.com/150x80/16a085/ffffff?text=Partenaire+7" alt="Partenaire 7">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <!-- Left column -->
+      <div class="col logo">
+        <img src="logo-cermes.png" alt="Logo CERMES">
+        <p>
+          Le Centre de Recherche Médicale et Sanitaire (CERMES) est une institution scientifique de référence basée au Niger,
+        </p>
+      </div>
+      
+      <!-- Middle column -->
+      <div class="col">
+        <h3>Nos Missions</h3>
+        <ul>
+          <li>Recherche</li>
+          <li>Santé Publique</li>
+          <li>Formation</li>
+          <li>Expertise</li>
+        </ul>
+      </div>
+      
+      <!-- Right column -->
+      <div class="col">
+        <h3>Contact</h3>
+        <p>Quartier Yantala,<br>2 eme rue</p>
+        <p><a href="mailto:contact@cermes.org">contact@cermes.org</a></p>
+        <p>+227 20 45 20 15</p>
+        <div class="social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      CERMES 2025, conçu par MIKIA
+    </div>
+  </footer>
+</body>
+</html>

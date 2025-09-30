@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - CERMES</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid #2980b9;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .news-scroll-container {
+            overflow-x: auto;
+            padding: 20px 10px;
+            margin: -20px -10px;
+            scrollbar-width: thin;
+            scrollbar-color: #3498db #f0f0f0;
+        }
+        
+        .news-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .news-scroll-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+        
+        .news-scroll-container::-webkit-scrollbar-thumb {
+            background: #3498db;
+            border-radius: 10px;
+        }
+        
+        .news-horizontal {
+            display: flex;
+            gap: 25px;
+            padding-bottom: 15px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 320px;
+            max-width: 380px;
+            flex-shrink: 0;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .news-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-date {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        
+        .news-excerpt {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .read-more {
+            display: inline-block;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .news-category {
+            display: inline-block;
+            background: #eef5ff;
+            color: #3498db;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .scroll-hint {
+            text-align: center;
+            margin: 20px 0;
+            color: #7f8c8d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .scroll-hint i {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(0);}
+            40% {transform: translateX(-10px);}
+            60% {transform: translateX(-5px);}
+        }
+        
+        @media (max-width: 768px) {
+            .news-card {
+                min-width: 280px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .news-title {
+                font-size: 1.2rem;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Actualités</h1>
+            <p class="subtitle">Centre de Recherche Médicale et Sanitaire (CERMES)</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="scroll-hint">
+            <i class="fas fa-arrow-left"></i>
+            <span>Faites défiler pour voir plus d'actualités</span>
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="news-scroll-container">
+            <div class="news-horizontal">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1582719471384-8946c3ca99a4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Formation en laboratoire">
+                        <div class="news-date">Avril 2024</div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">FORMATION</span>
+                        <h2 class="news-title">Formation sur l'analyse des bio-banques</h2>
+                        <p class="news-excerpt">Dans l'objectif de renforcer les capacités du personnel de laboratoire sur la gestion des bio-banques, une formation a eu lieu du 1er au 5 avril 2024.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Formation nutrition">
+                        <div class="news-date">26 Avril 2024</div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">NUTRITION</span>
+                        <h2 class="news-title">Formation Nutrition et Développement</h2>
+                        <p class="news-excerpt">Le CERMES a organisé, du 22 au 26 Avril 2024, une session de formation sur la thématique Nutrition et Santé.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Événement scientifique">
+                        <div class="news-date">Mai 2024</div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">ÉVÉNEMENT</span>
+                        <h2 class="news-title">Journées Scientifiques du CERMES</h2>
+                        <p class="news-excerpt">Placées sous le Haut patronage du Ministre de la Santé Publique, de la Population et des Affaires Sociales.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d15?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Recherche médicale">
+                        <div class="news-date">15 Mai 2024</div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">RECHERCHE</span>
+                        <h2 class="news-title">Nouveaux Projets de Recherche</h2>
+                        <p class="news-excerpt">Le CERMES a obtenu un financement pour trois nouveaux projets de recherche visant à étudier les maladies émergentes.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Partenariat international">
+                        <div class="news-date">30 Mai 2024</div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">PARTENARIAT</span>
+                        <h2 class="news-title">Accord de Partenariat Signé</h2>
+                        <p class="news-excerpt">Signature d'un accord de partenariat avec l'Organisation Mondiale de la Santé pour renforcer les capacités de diagnostic.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Conférence">
+                        <div class="news-date">12 Juin 2024</div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-category">CONFÉRENCE</span>
+                        <h2 class="news-title">Conférence Internationale</h2>
+                        <p class="news-excerpt">Le CERMES organise une conférence internationale sur les avancées en recherche médicale les 12-14 juin 2024.</p>
+                        <a href="#" class="read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#" class="back-link"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2024 Centre de Recherche Médicale et Sanitaire (CERMES). Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

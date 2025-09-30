@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À Propos - CERMES</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Reset et styles de base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 40px;
+      background-color: white;
+    }
+    
+    .top-nav .left,
+    .top-nav .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .top-nav a {
+      color: #3b5998;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+    
+    .top-nav a:hover {
+      color: #1d3a6b;
+    }
+    
+    /* Navbar principale */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 10px 20px;
+    }
+    
+    .navbar .logo img {
+      height: 50px;
+    }
+    
+    .navbar .menu {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .navbar .menu a {
+      text-decoration: none;
+      color: #222;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .navbar .menu a:hover {
+      color: #e67e22;
+    }
+    
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+    
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 80%;
+      color: white;
+      z-index: 2;
+    }
+    
+    .hero-text {
+      margin-bottom: 40px;
+    }
+    
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hero-text p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    
+    .breadcrumb {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 12px 25px;
+      border-radius: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+    
+    .breadcrumb a {
+      color: #2c3e50;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .breadcrumb a:hover {
+      color: #3498db;
+    }
+    
+    .breadcrumb i {
+      margin: 0 12px;
+      color: #7f8c8d;
+    }
+    
+    .breadcrumb span {
+      color: #3498db;
+      font-weight: 600;
+    }
+    
+    /* Section Contenu */
+    .content-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .content-container h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #2c3e50;
+      position: relative;
+      padding-bottom: 15px;
+      font-size: 2.2rem;
+    }
+    
+    .content-container h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #3498db;
+      border-radius: 2px;
+    }
+    
+    .content-section {
+      background: white;
+      border-radius: 10px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .content-section h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eaeaea;
+    }
+    
+    .content-section p {
+      margin-bottom: 20px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    
+    .content-section ul {
+      margin: 20px 0;
+      padding-left: 30px;
+    }
+    
+    .content-section li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    
+    .mission-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+      border-left: 4px solid #3498db;
+    }
+    
+    .mission-card h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    /* Footer */
+    .footer {
+      background: linear-gradient(to bottom, #2c6db3, #144a75);
+      color: white;
+      padding: 40px 60px 20px;
+      font-family: Arial, sans-serif;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    
+    .footer .col {
+      flex: 1;
+      min-width: 220px;
+    }
+    
+    .footer .logo img {
+      height: 60px;
+      margin-bottom: 15px;
+    }
+    
+    .footer h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    
+    .footer p, .footer li {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer ul li {
+      margin-bottom: 8px;
+    }
+    
+    .footer ul li::before {
+      content: "• ";
+      color: white;
+    }
+    
+    .footer a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+    
+    .footer a:hover {
+      opacity: 0.7;
+    }
+    
+    .footer .social {
+      margin-top: 15px;
+    }
+    
+    .footer .social a {
+      margin-right: 15px;
+      font-size: 18px;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      padding-top: 15px;
+      font-size: 13px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-text p {
+        font-size: 1.2rem;
+      }
+      
+      .navbar .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 8px 20px;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        padding: 15px;
+      }
+      
+      .navbar .menu {
+        margin-top: 15px;
+        gap: 15px;
+      }
+      
+      .hero {
+        height: 60vh;
+      }
+      
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-text p {
+        font-size: 1.1rem;
+      }
+      
+      .breadcrumb {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      
+      .content-section {
+        padding: 25px;
+      }
+      
+      .missions-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero-text p {
+        font-size: 1rem;
+      }
+      
+      .breadcrumb {
+        flex-direction: column;
+        gap: 5px;
+        border-radius: 15px;
+        padding: 10px 15px;
+      }
+      
+      .breadcrumb i {
+        display: none;
+      }
+      
+      .content-container h1 {
+        font-size: 1.8rem;
+      }
+      
+      .content-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <!-- Left icons -->
+    <div class="left">
+      <a href="tel:+123456789"><i class="fas fa-phone"></i></a>
+      <a href="mailto:info@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- Right icons -->
+    <div class="right">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <!-- Navbar principale -->
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="logo-cermes.png" alt="Logo CERMES">
+    </div>
+
+    <!-- Menu -->
+    <div class="menu">
+      <a href="#">Le Centre</a>
+      <a href="#">Recherche</a>
+      <a href="#">Santé publique</a>
+      <a href="#">Formation</a>
+      <a href="#">Expertise</a>
+      <a href="#">Plateformes Tech</a>
+      <a href="#">Publications</a>
+      <a href="#">Evènements</a>
+      <a href="#">Opportunités</a>
+      <a href="#">LAM</a>
+    </div>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Unité de Paludologie et d'Entomologie Médicale</h1>
+        <p>Découvrez les missions et activités de l'UPEM au sein du CERMES</p>
+      </div>
+    </div>
+    
+    <div class="breadcrumb">
+      <a href="#"><i class="fas fa-home"></i> Accueil</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="#">Recherche</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>UPEM</span>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <div class="content-container">
+    <h1>Unité de Paludologie et d'Entomologie Médicale (UPEM)</h1>
+    
+    <div class="content-section">
+      <p>Résultant de la fusion des Unités de Parasitologie et d'Entomologie Médicale, les deux laboratoires de l'Unité « Paludologie et d'Entomologie Médicale » ont poursuivi ou développé, en 2018, leurs actions en adéquation avec les priorités de santé publique nigérienne et avec les grandes priorités de la recherche de l'Institut Pasteur.</p>
+      
+      <p>Le laboratoire de parasitologie a poursuivi son programme d'étude d'impact de la chimioprévention du paludisme saisonnier au Niger.</p>
+      
+      <p>Le laboratoire d'Entomologie a étendu ses enquêtes sur la transmission du paludisme et de l'écologie des vecteurs, développé l'étude des arborviroses chez les vecteurs.</p>
+      
+      <p>Les activités de santé publique au sein de l'Unité se résument aux activités du Laboratoire National de Référence (LNR) pour la surveillance de la résistance aux antipaludiques et la collaboration avec plusieurs programmes nationaux de lutte contre certaines maladies dont :</p>
+      
+      <ul>
+        <li>Programme National de Lutte contre le Paludisme (PNLP)</li>
+        <li>Programme National de lutte contre les Bilharzioses et les Géohelminthiases (PNLBG)</li>
+        <li>Programme National Onchocercose et Filariose (PNDO/FL)</li>
+      </ul>
+    </div>
+    
+    <div class="content-section">
+      <h2>Attributions/Missions spécifiques</h2>
+      
+      <div class="missions-grid">
+        <div class="mission-card">
+          <h3>Recherche</h3>
+          <ul>
+            <li>Étude des vecteurs de paludisme</li>
+            <li>Étude des vecteurs d'arbovirose</li>
+            <li>Résistance des vecteurs aux insecticides</li>
+            <li>Étude de la diversité génétique des parasites</li>
+            <li>Étude de l'efficacité des traitements combinés à base d'artémisinine</li>
+          </ul>
+        </div>
+        
+        <div class="mission-card">
+          <h3>Formation</h3>
+          <ul>
+            <li>Enseignement</li>
+            <li>Accueil d'étudiants et stagiaires</li>
+            <li>Formations continues des personnels du CERMES</li>
+          </ul>
+        </div>
+        
+        <div class="mission-card">
+          <h3>Santé publique/expertise</h3>
+          <ul>
+            <li>Etudes entomologiques appliquées à la surveillance et la lutte contre les vecteurs de maladies</li>
+            <li>Expertise des risques et l'évaluation des programmes de lutte contre les endémies (PNLP, PNBG, Programme Filariose et Onchocercose)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <!-- Left column -->
+      <div class="col logo">
+        <img src="logo-cermes.png" alt="Logo CERMES">
+        <p>
+          Le Centre de Recherche Médicale et Sanitaire (CERMES) est une institution scientifique de référence basée au Niger,
+        </p>
+      </div>
+      
+      <!-- Middle column -->
+      <div class="col">
+        <h3>Nos Missions</h3>
+        <ul>
+          <li>Recherche</li>
+          <li>Santé Publique</li>
+          <li>Formation</li>
+          <li>Expertise</li>
+        </ul>
+      </div>
+      
+      <!-- Right column -->
+      <div class="col">
+        <h3>Contact</h3>
+        <p>Quartier Yantala,<br>2 eme rue</p>
+        <p><a href="mailto:contact@cermes.org">contact@cermes.org</a></p>
+        <p>+227 20 45 20 15</p>
+        <div class="social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      CERMES 2025, conçu par MIKIA
+    </div>
+  </footer>
+</body>
+</html>

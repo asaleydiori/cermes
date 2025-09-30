@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Événements - CERMES</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Reset & base */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* top-nav (identique à tes autres pages) */
+    .top-nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 40px;
+      background:white;
+    }
+    .top-nav .left, .top-nav .right { display:flex; align-items:center; gap:20px; }
+    .top-nav a { color:#3b5998; text-decoration:none; font-size:18px; transition:color .3s; }
+    .top-nav a:hover { color:#1d3a6b; }
+
+    /* navbar (identique) */
+    .navbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 40px;
+      background:white;
+      border-radius:12px;
+      box-shadow:0 2px 5px rgba(0,0,0,.1);
+      margin:10px 20px;
+    }
+    .navbar .logo img { height:50px; }
+    .navbar .menu { display:flex; gap:30px; flex-wrap:wrap; }
+    .navbar .menu a { text-decoration:none; color:#222; font-size:15px; font-weight:500; transition:color .3s; }
+    .navbar .menu a:hover { color:#e67e22; }
+
+    /* hero (identique) */
+    .hero {
+      position:relative;
+      width:100%;
+      height:50vh;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+    .hero-image {
+      position:absolute; top:0; left:0;
+      width:100%; height:100%;
+      background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.25)),
+        url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1770&q=80');
+      background-size:cover;
+      background-position:center;
+      z-index:1;
+    }
+    .hero-content {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      text-align:center; width:80%; color:white; z-index:2;
+    }
+    .hero-text h1 { font-size:3rem; margin-bottom:10px; text-shadow:2px 2px 4px rgba(0,0,0,.6); }
+    .hero-text p { font-size:1.2rem; }
+    .breadcrumb {
+      position:absolute; bottom:20px; left:50%;
+      transform:translateX(-50%);
+      display:flex; gap:10px; align-items:center;
+      background:rgba(255,255,255,.9); padding:10px 20px; border-radius:25px; z-index:2;
+    }
+    .breadcrumb a { color:#2c3e50; text-decoration:none; }
+    .breadcrumb span { color:#3498db; font-weight:600; margin-left:8px; }
+
+    /* ================= Events layout ================= */
+    .events-container {
+      max-width:1200px; /* largeur légèrement réduite par rapport à ton css initial */
+      margin:40px auto;
+      padding:0 20px;
+      position:relative;
+    }
+
+    /* Tabs */
+    .events-tabs {
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-bottom:30px;
+    }
+    .tab-btn {
+      padding:12px 24px;
+      border:none;
+      border-radius:25px;
+      background:#ecf0f1;
+      color:#2c3e50;
+      font-weight:600;
+      cursor:pointer;
+      transition:all .25s;
+    }
+    .tab-btn.active { background:#3498db; color:#fff; box-shadow:0 6px 16px rgba(52,152,219,.18); }
+
+    /* Grid of events inside each tab */
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+
+    /* Use a 3-col responsive grid (reduced card width) */
+    .events-grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Card */
+    .event-card {
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+      display:flex;
+      flex-direction:column;
+      min-height: 260px;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .event-card:hover { transform: translateY(-6px); box-shadow:0 18px 36px rgba(0,0,0,.14); }
+
+    .event-content-wrapper { display:flex; flex-direction:column; height:100%; }
+
+    .event-image {
+      position:relative;
+      width:100%;
+      height:160px;
+      overflow:hidden;
+    }
+    .event-image img { width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+    .event-card:hover .event-image img { transform: scale(1.05); }
+
+    .event-date {
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:#3498db;
+      color:white;
+      padding:8px 12px;
+      font-weight:600;
+      border-radius:6px;
+      font-size:0.88rem;
+    }
+
+    .event-text-content {
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1;
+    }
+
+    .event-category {
+      display:inline-block;
+      background:#eef5ff;
+      color:#3498db;
+      padding:6px 12px;
+      border-radius:20px;
+      font-size:0.78rem;
+      font-weight:700;
+      width:fit-content;
+    }
+
+    .event-title { font-size:1.05rem; color:#2c3e50; margin-top:6px; line-height:1.3; }
+    .event-excerpt { color:#555; font-size:0.98rem; margin-top:8px; flex:1; }
+    .read-more {
+      margin-top:12px; text-decoration:none; color:#3498db; font-weight:700; display:inline-flex; gap:8px; align-items:center;
+    }
+    .read-more:hover { color:#2980b9; }
+
+    /* optional small back link */
+    .back-link { display:inline-block; margin-top:12px; color:#3498db; text-decoration:none; font-weight:600; }
+    .back-link:hover { text-decoration:underline; }
+
+    /* reduce width for large displays if you want more margin around */
+    @media (min-width:1400px) {
+      .events-container { max-width:1100px; } /* keep content centered on very large screens */
+    }
+
+    /* Responsive: two columns on tablet, one on mobile */
+    @media (max-width: 992px) {
+      .events-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .events-grid { grid-template-columns: 1fr; }
+      .hero { height:40vh; }
+      .hero-text h1 { font-size:2rem; }
+      .hero-text p { font-size:1rem; }
+      .top-nav, .navbar { padding:8px 20px; }
+    }
+
+    /* Footer (identique) */
+    .footer { background: linear-gradient(to bottom,#2c6db3,#144a75); color:white; padding:40px 60px 20px; margin-top:40px; }
+    .footer-content { display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; }
+    .footer .col { flex:1; min-width:220px; }
+    .footer h3 { margin-bottom:10px; }
+    .footer a { color:white; text-decoration:none; }
+    .footer-bottom { text-align:center; margin-top:20px; border-top:1px solid rgba(255,255,255,.3); padding-top:10px; font-size:13px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top nav -->
+  <div class="top-nav">
+    <div class="left">
+      <a href="tel:+22720452015"><i class="fas fa-phone"></i></a>
+      <a href="mailto:contact@cermes.org"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="right">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="logo-cermes.png" alt="Logo CERMES">
+    </div>
+    <div class="menu">
+      <a href="#">Le Centre</a>
+      <a href="#">Recherche</a>
+      <a href="#">Santé publique</a>
+      <a href="#">Formation</a>
+      <a href="#">Expertise</a>
+      <a href="#">Plateformes Tech</a>
+      <a href="#">Publications</a>
+      <a href="#">Evènements</a>
+      <a href="#">Opportunités</a>
+      <a href="#">LAM</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Événements</h1>
+        <p>Retrouvez les événements à venir et l'historique des actions du CERMES</p>
+      </div>
+    </div>
+    <div class="breadcrumb">
+      <a href="#"><i class="fas fa-home"></i> Accueil</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Événements</span>
+    </div>
+  </section>
+
+  <!-- Events container with tabs -->
+  <section class="events-container">
+
+    <!-- tabs -->
+    <div class="events-tabs" role="tablist" aria-label="Événements">
+      <button class="tab-btn active" data-tab="upcoming" role="tab" aria-selected="true">À venir</button>
+      <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">Historique</button>
+    </div>
+
+    <!-- TAB: À venir -->
+    <div class="tab-content active" id="upcoming" role="tabpanel">
+      <div class="events-grid">
+        <!-- Card 1 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80" alt="Formation nutrition">
+            <div class="event-date">22 - 26 Avril 2024</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">NUTRITION</span>
+            <h3 class="event-title">Formation Nutrition et Développement</h3>
+            <p class="event-excerpt">Session de renforcement des capacités axée sur la relation alimentation / maladies chroniques et la mise en place de programmes adaptés aux écoles et centres de santé.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80" alt="Journées scientifiques">
+            <div class="event-date">15 Mai 2024</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">ÉVÉNEMENT</span>
+            <h3 class="event-title">Journées Scientifiques du CERMES</h3>
+            <p class="event-excerpt">Rencontre d’experts nationaux et internationaux autour des enjeux de santé publique, présentations et tables rondes sur les priorités régionales.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d15?auto=format&fit=crop&w=1200&q=80" alt="Projets recherche">
+            <div class="event-date">28 Mai 2024</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">RECHERCHE</span>
+            <h3 class="event-title">Lancement de nouveaux projets de recherche</h3>
+            <p class="event-excerpt">Annonce des trois projets financés pour l'étude des maladies émergentes, avec des partenaires régionaux et internationaux.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80" alt="Partenariat OMS">
+            <div class="event-date">10 Juin 2024</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">PARTENARIAT</span>
+            <h3 class="event-title">Accord de partenariat avec l'OMS</h3>
+            <p class="event-excerpt">Signature d’un protocole visant à renforcer la détection précoce et la réponse aux maladies infectieuses en Afrique de l’Ouest.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80" alt="Ouverture labo">
+            <div class="event-date">25 Juin 2024</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">INNOVATION</span>
+            <h3 class="event-title">Ouverture d'un nouveau laboratoire</h3>
+            <p class="event-excerpt">Inauguration d’un laboratoire équipé pour l’étude des pathogènes émergents et la formation pratique des techniciens de laboratoire.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1576671414121-aa0eb2696aca?auto=format&fit=crop&w=1200&q=80" alt="Conférence internationale">
+            <div class="event-date">05 Juillet 2024</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">CONFÉRENCE</span>
+            <h3 class="event-title">Conférence internationale sur la santé publique</h3>
+            <p class="event-excerpt">Tableaux thématiques, ateliers et sessions plénières pour anticiper les défis sanitaires à venir et renforcer la coopération régionale.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- TAB: Historique -->
+    <div class="tab-content" id="history" role="tabpanel">
+      <div class="events-grid">
+        <!-- Past Card 1 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80" alt="Atelier surveillance">
+            <div class="event-date">12 Mars 2023</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">ATELIER</span>
+            <h3 class="event-title">Atelier sur la surveillance épidémiologique</h3>
+            <p class="event-excerpt">Formation des acteurs locaux aux techniques de surveillance et de riposte rapide face aux flambées.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Past Card 2 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1542884748-2b64482a1f16?auto=format&fit=crop&w=1200&q=80" alt="Congrès">
+            <div class="event-date">08 Septembre 2022</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">CONGRÈS</span>
+            <h3 class="event-title">Congrès Africain de Médecine Tropicale</h3>
+            <p class="event-excerpt">Rencontres scientifiques axées sur les maladies tropicales et les approches de prise en charge innovantes.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Past Card 3 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Séminaire">
+            <div class="event-date">03 Juin 2022</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">SÉMINAIRE</span>
+            <h3 class="event-title">Séminaire régional sur la résistance antimicrobienne</h3>
+            <p class="event-excerpt">Experts et décideurs ont discuté des stratégies de lutte contre la résistance aux antibiotiques.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Past Card 4 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=1200&q=80" alt="Programme formation">
+            <div class="event-date">20 Janvier 2022</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">FORMATION</span>
+            <h3 class="event-title">Programme de formation en gestion des urgences</h3>
+            <p class="event-excerpt">Renforcement des compétences des personnels de santé en gestion d’urgence et triage.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Past Card 5 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1509099836639-18ba56f1d090?auto=format&fit=crop&w=1200&q=80" alt="Campagne vaccination">
+            <div class="event-date">05 Novembre 2021</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">CAMPAGNE</span>
+            <h3 class="event-title">Campagne de vaccination</h3>
+            <p class="event-excerpt">Opération de vaccination organisée pour améliorer la couverture vaccinale des zones rurales.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Past Card 6 -->
+        <article class="event-card">
+          <div class="event-image">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Projet communautaire">
+            <div class="event-date">18 Août 2021</div>
+          </div>
+          <div class="event-text-content">
+            <span class="event-category">COMMUNAUTAIRE</span>
+            <h3 class="event-title">Projet de sensibilisation communautaire</h3>
+            <p class="event-excerpt">Programme de sensibilisation pour la prévention des maladies hydriques et amélioration des pratiques d’hygiène.</p>
+            <a class="read-more" href="#">Lire la suite <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer (identique) -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="col logo">
+        <img src="logo-cermes.png" alt="Logo CERMES" style="height:60px;margin-bottom:12px;">
+        <p>Le Centre de Recherche Médicale et Sanitaire (CERMES) est une institution scientifique de référence basée au Niger.</p>
+      </div>
+
+      <div class="col">
+        <h3>Nos Missions</h3>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li>Recherche</li>
+          <li>Santé Publique</li>
+          <li>Formation</li>
+          <li>Expertise</li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3>Contact</h3>
+        <p>Quartier Yantala,<br>2ème rue</p>
+        <p><a href="mailto:contact@cermes.org">contact@cermes.org</a></p>
+        <p>+227 20 45 20 15</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">CERMES 2025, conçu par MIKIA</div>
+  </footer>
+
+  <script>
+    // Tabs behavior
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // deactivate all
+        tabButtons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        // activate clicked
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected','true');
+        const id = btn.getAttribute('data-tab');
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+        // scroll to events container for better UX on mobile
+        document.querySelector('.events-container').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Optional: keyboard navigation for tabs (left/right)
+    document.addEventListener('keydown', (e) => {
+      const activeIndex = Array.from(tabButtons).findIndex(b => b.classList.contains('active'));
+      if (e.key === 'ArrowLeft') {
+        const prev = (activeIndex - 1 + tabButtons.length) % tabButtons.length;
+        tabButtons[prev].click();
+      } else if (e.key === 'ArrowRight') {
+        const next = (activeIndex + 1) % tabButtons.length;
+        tabButtons[next].click();
+      }
+    });
+  </script>
+</body>
+</html>
